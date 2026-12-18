@@ -25,18 +25,18 @@ abstract class AbstractMountInventoryScreenMixin<T extends AbstractMountInventor
 
     @ModifyArg(method = "extractBackground",
                at = @At(value = "INVOKE",
-                        target = "Lnet/minecraft/client/gui/screens/inventory/InventoryScreen;extractEntityInInventoryFollowsMouse(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIIFFFLnet/minecraft/world/entity/LivingEntity;)V"),
+                        target = "Lnet/minecraft/client/gui/screens/social/EntityPortraitWidget;extractEntityInInventoryFollowsMouse(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIFFLnet/minecraft/world/entity/Entity;)V"),
                index = 5)
-    protected int extractBackground(int size) {
+    protected float extractBackground$modifyRenderSize(float size) {
         return MountInventoryScreen.class.isInstance(this) ?
-                Math.round(80.0F / (this.mount.getBbHeight() + 1.5F * this.mount.getBbWidth())) : size;
+                (float) Math.round(80.0F / (this.mount.getBbHeight() + 1.5F * this.mount.getBbWidth())) : size;
     }
 
     @ModifyArg(method = "extractBackground",
                at = @At(value = "INVOKE",
-                        target = "Lnet/minecraft/client/gui/screens/inventory/InventoryScreen;extractEntityInInventoryFollowsMouse(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIIFFFLnet/minecraft/world/entity/LivingEntity;)V"),
+                        target = "Lnet/minecraft/client/gui/screens/social/EntityPortraitWidget;extractEntityInInventoryFollowsMouse(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIFFLnet/minecraft/world/entity/Entity;)V"),
                index = 6)
-    protected float extractBackground(float offsetY) {
+    protected float extractBackground$modifyOffsetY(float offsetY) {
         return MountInventoryScreen.class.isInstance(this) ? 0.0625F : offsetY;
     }
 }

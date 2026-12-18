@@ -5,7 +5,7 @@ import fuzs.puzzleslib.common.api.event.v1.core.EventResult;
 import fuzs.vehicleupgrade.common.VehicleUpgrade;
 import fuzs.vehicleupgrade.common.config.ClientConfig;
 import fuzs.vehicleupgrade.common.config.VehicleInventory;
-import fuzs.vehicleupgrade.common.init.ModRegistry;
+import fuzs.vehicleupgrade.common.init.ModTags;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
@@ -82,7 +82,7 @@ public class OpenMountInventoryHandler {
         if (player != null && player.isPassenger()) {
             Entity playerVehicle = player.getVehicle();
             return playerVehicle != null && (playerVehicle instanceof HasCustomInventoryScreen || playerVehicle.is(
-                    ModRegistry.CUSTOM_EQUIPMENT_USER_ENTITY_TYPE_TAG));
+                    ModTags.EntityTypes.CUSTOM_EQUIPMENT_USER_ENTITY_TYPE_TAG));
         } else {
             return false;
         }

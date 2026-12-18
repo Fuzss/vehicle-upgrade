@@ -16,7 +16,7 @@ public class EntityAttributesHandler {
     private static final Identifier ARMOR_FULL_SPRITE = Identifier.withDefaultNamespace("hud/armor_full");
     private static final Identifier HEART_VEHICLE_FULL_SPRITE = VehicleUpgrade.id("hud/heart/vehicle_full");
 
-    public static void onAfterBackground(AbstractContainerScreen<?> screen, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public static void onAfterBackground(AbstractContainerScreen<?> screen, GuiGraphicsExtractor guiGraphics) {
         if (!VehicleUpgrade.CONFIG.get(ClientConfig.class).mobAttributesInInventory) {
             return;
         }

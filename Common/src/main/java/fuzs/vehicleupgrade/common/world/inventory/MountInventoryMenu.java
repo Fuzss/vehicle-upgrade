@@ -3,6 +3,7 @@ package fuzs.vehicleupgrade.common.world.inventory;
 import fuzs.puzzleslib.common.api.util.v1.CommonHelper;
 import fuzs.vehicleupgrade.common.VehicleUpgrade;
 import fuzs.vehicleupgrade.common.init.ModRegistry;
+import fuzs.vehicleupgrade.common.init.ModTags;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.Container;
@@ -57,7 +58,7 @@ public class MountInventoryMenu extends AbstractMountInventoryMenu {
         this.addSlot(new ArmorSlot(bodyContainer, mob, EquipmentSlot.BODY, 0, 8, 36, this.getBodySlotSprite(mob)) {
             @Override
             public boolean isActive() {
-                return mob.canUseSlot(EquipmentSlot.BODY) && mob.is(ModRegistry.CAN_EQUIP_BODY_ITEM_ENTITY_TYPE_TAG);
+                return mob.canUseSlot(EquipmentSlot.BODY) && mob.is(ModTags.EntityTypes.CAN_EQUIP_BODY_ITEM_ENTITY_TYPE_TAG);
             }
         });
     }
@@ -65,7 +66,7 @@ public class MountInventoryMenu extends AbstractMountInventoryMenu {
     private Identifier getBodySlotSprite(Entity entity) {
         if (entity.is(EntityTypeTags.CAN_EQUIP_HARNESS)) {
             return HARNESS_SLOT_SPRITE;
-        } else if (entity.is(ModRegistry.CAN_WEAR_WOLF_ARMOR_ENTITY_TYPE_TAG)) {
+        } else if (entity.is(ModTags.EntityTypes.CAN_WEAR_WOLF_ARMOR_ENTITY_TYPE_TAG)) {
             return WOLF_ARMOR_SLOT_SPRITE;
         } else {
             return HORSE_ARMOR_SLOT_SPRITE;

@@ -3,7 +3,7 @@ package fuzs.vehicleupgrade.common.data.tags;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagAppender;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagsProvider;
-import fuzs.vehicleupgrade.common.init.ModRegistry;
+import fuzs.vehicleupgrade.common.init.ModTags;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -22,7 +22,7 @@ public class ModAttributeTagsProvider extends AbstractTagsProvider<Attribute> {
 
     @Override
     public void addTags(HolderLookup.Provider provider) {
-        AbstractTagAppender<Attribute> tag = this.tag(ModRegistry.DEBUG_ATTRIBUTES_ATTRIBUTE_TAG);
+        AbstractTagAppender<Attribute> tag = this.tag(ModTags.Attributes.DEBUG_ATTRIBUTES_ATTRIBUTE_TAG);
         Stream.of(Attributes.ARMOR,
                         Attributes.ARMOR_TOUGHNESS,
                         Attributes.ATTACK_DAMAGE,

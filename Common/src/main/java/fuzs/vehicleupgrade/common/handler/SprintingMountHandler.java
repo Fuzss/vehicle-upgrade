@@ -3,7 +3,7 @@ package fuzs.vehicleupgrade.common.handler;
 import fuzs.puzzleslib.common.api.event.v1.core.EventResult;
 import fuzs.vehicleupgrade.common.VehicleUpgrade;
 import fuzs.vehicleupgrade.common.config.ServerConfig;
-import fuzs.vehicleupgrade.common.init.ModRegistry;
+import fuzs.vehicleupgrade.common.init.ModTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -49,7 +49,7 @@ public class SprintingMountHandler {
      * @see net.minecraft.client.player.LocalPlayer#vehicleCanSprint(Entity)
      */
     private static boolean vehicleCanSprint(Entity vehicle) {
-        return !vehicle.canSprint() && vehicle.is(ModRegistry.SPRINTING_MOUNTS_ENTITY_TYPE_TAG)
+        return !vehicle.canSprint() && vehicle.is(ModTags.EntityTypes.SPRINTING_MOUNTS_ENTITY_TYPE_TAG)
                 && vehicle.isLocalInstanceAuthoritative();
     }
 

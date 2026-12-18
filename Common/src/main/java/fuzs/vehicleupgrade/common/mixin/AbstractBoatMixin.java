@@ -3,7 +3,7 @@ package fuzs.vehicleupgrade.common.mixin;
 import fuzs.vehicleupgrade.common.VehicleUpgrade;
 import fuzs.vehicleupgrade.common.config.BoatJumping;
 import fuzs.vehicleupgrade.common.config.ServerConfig;
-import fuzs.vehicleupgrade.common.init.ModRegistry;
+import fuzs.vehicleupgrade.common.init.ModTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PlayerRideableJumping;
@@ -76,7 +76,7 @@ abstract class AbstractBoatMixin extends VehicleEntity implements PlayerRideable
             return;
         }
 
-        if (entity.is(ModRegistry.OVER_SIZED_BOAT_PASSENGERS_ENTITY_TYPE_TAG)) {
+        if (entity.is(ModTags.EntityTypes.OVER_SIZED_BOAT_PASSENGERS_ENTITY_TYPE_TAG)) {
             callback.setReturnValue(true);
         }
     }

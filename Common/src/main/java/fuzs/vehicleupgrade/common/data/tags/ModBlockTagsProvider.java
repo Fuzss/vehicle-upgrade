@@ -2,7 +2,7 @@ package fuzs.vehicleupgrade.common.data.tags;
 
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagsProvider;
-import fuzs.vehicleupgrade.common.init.ModRegistry;
+import fuzs.vehicleupgrade.common.init.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BlockTags;
@@ -16,6 +16,6 @@ public class ModBlockTagsProvider extends AbstractTagsProvider<Block> {
 
     @Override
     public void addTags(HolderLookup.Provider provider) {
-        this.tag(ModRegistry.RIDING_TRAVERSABLE_BLOCK_TAG).addTag(BlockTags.LEAVES);
+        this.tag(ModTags.Blocks.RIDING_TRAVERSABLE_BLOCK_TAG).addTag(BlockTags.LEAVES);
     }
 }

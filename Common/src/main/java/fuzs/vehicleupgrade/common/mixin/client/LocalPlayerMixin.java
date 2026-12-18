@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.authlib.GameProfile;
 import fuzs.vehicleupgrade.common.VehicleUpgrade;
 import fuzs.vehicleupgrade.common.config.ServerConfig;
-import fuzs.vehicleupgrade.common.init.ModRegistry;
+import fuzs.vehicleupgrade.common.init.ModTags;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
@@ -25,7 +25,7 @@ abstract class LocalPlayerMixin extends AbstractClientPlayer {
         if (!VehicleUpgrade.CONFIG.get(ServerConfig.class).sprintWhileRiding) {
             return canSprint;
         } else {
-            return canSprint || vehicle.is(ModRegistry.SPRINTING_MOUNTS_ENTITY_TYPE_TAG);
+            return canSprint || vehicle.is(ModTags.EntityTypes.SPRINTING_MOUNTS_ENTITY_TYPE_TAG);
         }
     }
 }

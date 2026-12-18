@@ -4,7 +4,7 @@ import fuzs.puzzleslib.common.api.container.v1.ContainerMenuHelper;
 import fuzs.puzzleslib.common.api.event.v1.core.EventResultHolder;
 import fuzs.vehicleupgrade.common.VehicleUpgrade;
 import fuzs.vehicleupgrade.common.config.ServerConfig;
-import fuzs.vehicleupgrade.common.init.ModRegistry;
+import fuzs.vehicleupgrade.common.init.ModTags;
 import fuzs.vehicleupgrade.common.world.inventory.MountInventoryMenu;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -83,7 +83,7 @@ public class MountInventoryHandler {
     }
 
     private static boolean hasEquipmentScreen(Entity vehicleEntity) {
-        return vehicleEntity instanceof Mob mob && mob.is(ModRegistry.CUSTOM_EQUIPMENT_USER_ENTITY_TYPE_TAG) && (
+        return vehicleEntity instanceof Mob mob && mob.is(ModTags.EntityTypes.CUSTOM_EQUIPMENT_USER_ENTITY_TYPE_TAG) && (
                 mob.isSaddled() || mob.isWearingBodyArmor());
     }
 
@@ -91,7 +91,7 @@ public class MountInventoryHandler {
         if (vehicleEntity instanceof HasCustomInventoryScreen hasCustomInventoryScreen) {
             hasCustomInventoryScreen.openCustomInventoryScreen(serverPlayer);
         } else if (vehicleEntity instanceof Mob mob
-                && vehicleEntity.is(ModRegistry.CUSTOM_EQUIPMENT_USER_ENTITY_TYPE_TAG)) {
+                && vehicleEntity.is(ModTags.EntityTypes.CUSTOM_EQUIPMENT_USER_ENTITY_TYPE_TAG)) {
             ContainerMenuHelper.openMenu(serverPlayer,
                     new SimpleMenuProvider((int containerId, Inventory inventory, Player player) -> {
                         return new MountInventoryMenu(containerId, inventory, mob);

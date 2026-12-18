@@ -1,6 +1,6 @@
 package fuzs.vehicleupgrade.common.client.handler;
 
-import fuzs.puzzleslib.common.api.client.gui.v2.tooltip.TooltipBuilder;
+import fuzs.puzzleslib.common.api.client.gui.v3.tooltip.TooltipBuilder;
 import fuzs.puzzleslib.common.api.core.v1.ModLoaderEnvironment;
 import fuzs.vehicleupgrade.common.VehicleUpgrade;
 import fuzs.vehicleupgrade.common.config.ClientConfig;
@@ -57,7 +57,7 @@ public class MountInventoryButtonHandler {
             Button button = new ImageButton(vector2i.x(), vector2i.y(), 13, 13, CROSS_SPRITES, (Button buttonX) -> {
                 VehicleInventory.VEHICLE.openInventory(screen.minecraft, screen);
             });
-            TooltipBuilder.create(playerVehicle.getDisplayName()).build(button);
+            TooltipBuilder.create().messages(playerVehicle.getDisplayName()).build(button);
             return button;
         } else {
             return null;
@@ -108,7 +108,7 @@ public class MountInventoryButtonHandler {
                     (Button buttonX) -> {
                         VehicleInventory.PLAYER.openInventory(screen.minecraft, screen);
                     });
-            TooltipBuilder.create(INVENTORY_COMPONENT).build(button);
+            TooltipBuilder.create().messages(INVENTORY_COMPONENT).build(button);
             return button;
         } else {
             return null;
@@ -136,7 +136,7 @@ public class MountInventoryButtonHandler {
             }
 
             if (screen instanceof CreativeModeInventoryScreen inventoryScreen && hasAdditionalPages(screen.minecraft)) {
-                button.visible = inventoryScreen.isInventoryOpen();
+                button.setVisible(inventoryScreen.isInventoryOpen());
             }
         }
     }

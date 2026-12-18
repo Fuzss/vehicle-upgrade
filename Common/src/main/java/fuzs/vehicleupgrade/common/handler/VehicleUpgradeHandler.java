@@ -6,7 +6,7 @@ import fuzs.puzzleslib.common.api.util.v1.CommonHelper;
 import fuzs.vehicleupgrade.common.VehicleUpgrade;
 import fuzs.vehicleupgrade.common.config.LeavesMountCollisions;
 import fuzs.vehicleupgrade.common.config.ServerConfig;
-import fuzs.vehicleupgrade.common.init.ModRegistry;
+import fuzs.vehicleupgrade.common.init.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -85,7 +85,7 @@ public class VehicleUpgradeHandler {
             return false;
         }
 
-        if (blockState.is(ModRegistry.RIDING_TRAVERSABLE_BLOCK_TAG)) {
+        if (blockState.is(ModTags.Blocks.RIDING_TRAVERSABLE_BLOCK_TAG)) {
             return getTraversableEntity(entity) != null;
         } else {
             return false;
@@ -115,10 +115,10 @@ public class VehicleUpgradeHandler {
 
     private static @Nullable Entity getTraversableEntity(@Nullable Entity entity) {
         if (entity != null) {
-            if (entity.hasControllingPassenger() && entity.is(ModRegistry.TRAVERSING_MOUNTS_ENTITY_TYPE_TAG)) {
+            if (entity.hasControllingPassenger() && entity.is(ModTags.EntityTypes.TRAVERSING_MOUNTS_ENTITY_TYPE_TAG)) {
                 return entity;
             } else if (entity.isPassenger() && entity.getVehicle() != null && entity.getVehicle()
-                    .is(ModRegistry.TRAVERSING_MOUNTS_ENTITY_TYPE_TAG)) {
+                    .is(ModTags.EntityTypes.TRAVERSING_MOUNTS_ENTITY_TYPE_TAG)) {
                 return entity.getVehicle();
             }
         }

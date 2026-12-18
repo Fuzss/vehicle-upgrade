@@ -2,10 +2,9 @@ package fuzs.vehicleupgrade.common.client.handler;
 
 import fuzs.vehicleupgrade.common.VehicleUpgrade;
 import fuzs.vehicleupgrade.common.config.ClientConfig;
-import fuzs.vehicleupgrade.common.init.ModRegistry;
+import fuzs.vehicleupgrade.common.init.ModTags;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.FirstPersonHandsAndItems;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
 public class BoatItemViewHandler {
@@ -27,7 +26,7 @@ public class BoatItemViewHandler {
     public static void onEndClientTick(Minecraft minecraft) {
         if (minecraft.player != null && isHandsBusy) {
             FirstPersonHandsAndItems firstPersonHandsAndItems = minecraft.player.firstPersonHandsAndItems();
-            if (lastMainHandItem.is(ModRegistry.HOLDABLE_WHILE_ROWING_ITEM_TAG)) {
+            if (lastMainHandItem.is(ModTags.Items.HOLDABLE_WHILE_ROWING_ITEM_TAG)) {
                 float mainHandHeight = firstPersonHandsAndItems.oMainHandHeight;
                 ItemStack mainHandItem = lastMainHandItem;
                 ItemStack currentMainHandItem = minecraft.player.getMainHandItem();
@@ -36,7 +35,7 @@ public class BoatItemViewHandler {
                 }
 
                 float attackStrengthScale = minecraft.player.getAttackStrengthScale(1.0F);
-                mainHandHeight += Mth.clamp((mainHandItem == currentMainHandItem ?
+                mainHandHeight += Math.clamp((mainHandItem == currentMainHandItem ?
                                 attackStrengthScale * attackStrengthScale * attackStrengthScale : 0.0F) - mainHandHeight,
                         -0.4F,
                         0.4F);
@@ -48,14 +47,14 @@ public class BoatItemViewHandler {
                 firstPersonHandsAndItems.mainHandItem = mainHandItem;
             }
 
-            if (lastOffHandItem.is(ModRegistry.HOLDABLE_WHILE_ROWING_ITEM_TAG)) {
+            if (lastOffHandItem.is(ModTags.Items.HOLDABLE_WHILE_ROWING_ITEM_TAG)) {
                 float offHandHeight = firstPersonHandsAndItems.oOffHandHeight;
                 ItemStack offHandItem = lastOffHandItem;
                 ItemStack currentOffHandItem = minecraft.player.getOffhandItem();
                 if (ItemStack.matches(offHandItem, currentOffHandItem)) {
                     offHandItem = currentOffHandItem;
                 }
-                offHandHeight += Mth.clamp((offHandItem == currentOffHandItem ? 1.0F : 0.0F) - offHandHeight,
+                offHandHeight += Math.clamp((offHandItem == currentOffHandItem ? 1.0F : 0.0F) - offHandHeight,
                         -0.4F,
                         0.4F);
                 if (offHandHeight < 0.1F) {

@@ -3,7 +3,7 @@ package fuzs.vehicleupgrade.common.config;
 import com.mojang.blaze3d.platform.InputConstants;
 import fuzs.puzzleslib.common.api.network.v4.MessageSender;
 import fuzs.vehicleupgrade.common.VehicleUpgrade;
-import fuzs.vehicleupgrade.common.init.ModRegistry;
+import fuzs.vehicleupgrade.common.init.ModTags;
 import fuzs.vehicleupgrade.common.network.client.ServerboundOpenEquipmentInventoryMessage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -16,16 +16,26 @@ import org.jspecify.annotations.Nullable;
 
 public enum VehicleInventory {
     PLAYER {
+        /**
+         * @see Minecraft#handleKeybinds()
+         */
         @Override
         public void openInventory(Minecraft minecraft, @Nullable Screen screen) {
             // fix mouse cursor position resetting as the old screen is closed before the new one is opened
-            double xpos = minecraft.mouseHandler.xpos();
-            double ypos = minecraft.mouseHandler.ypos();
+            double xpos = minecraft.mouseHandler.xpos;
+            double ypos = minecraft.mouseHandler.ypos;
             if (screen != null) {
                 screen.onClose();
             }
 
-            minecraft.gui.setScreen(new InventoryScreen(minecraft.player));
+            if (minecraft.player.hasInfiniteMaterials()) {
+                minecraft.gui.setScreen(new CreativeModeInventoryScreen(minecraft.player,
+                        minecraft.player.connection.enabledFeatures(),
+                        minecraft.options.operatorItemsTab().get()));
+            } else {
+                minecraft.gui.setScreen(new InventoryScreen(minecraft.player));
+            }
+
             if (screen != null && minecraft.gui.screen() != null) {
                 minecraft.mouseHandler.xpos = xpos;
                 minecraft.mouseHandler.ypos = ypos;
@@ -50,7 +60,7 @@ public enum VehicleInventory {
                 Entity vehicle = minecraft.player.getVehicle();
                 if (vehicle instanceof HasCustomInventoryScreen) {
                     minecraft.player.sendOpenInventory();
-                } else if (vehicle != null && vehicle.is(ModRegistry.CUSTOM_EQUIPMENT_USER_ENTITY_TYPE_TAG)) {
+                } else if (vehicle != null && vehicle.is(ModTags.EntityTypes.CUSTOM_EQUIPMENT_USER_ENTITY_TYPE_TAG)) {
                     MessageSender.broadcast(new ServerboundOpenEquipmentInventoryMessage(vehicle.getId()));
                 }
             }

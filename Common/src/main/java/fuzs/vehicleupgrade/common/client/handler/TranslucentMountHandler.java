@@ -5,7 +5,7 @@ import fuzs.puzzleslib.common.api.client.renderer.v2.RenderStateExtraData;
 import fuzs.puzzleslib.common.api.event.v1.core.EventResult;
 import fuzs.vehicleupgrade.common.VehicleUpgrade;
 import fuzs.vehicleupgrade.common.config.ClientConfig;
-import fuzs.vehicleupgrade.common.init.ModRegistry;
+import fuzs.vehicleupgrade.common.init.ModTags;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.model.EntityModel;
@@ -14,7 +14,6 @@ import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -29,13 +28,13 @@ public class TranslucentMountHandler {
             return;
         }
 
-        if (!entity.is(ModRegistry.TRANSLUCENT_MOUNTS_ENTITY_TYPE_TAG)) {
+        if (!entity.is(ModTags.EntityTypes.TRANSLUCENT_MOUNTS_ENTITY_TYPE_TAG)) {
             return;
         }
 
         Entity cameraEntity = Minecraft.getInstance().getCameraEntity();
         if (cameraEntity != null && entity.isVehicle() && entity.hasPassenger(cameraEntity)) {
-            float alpha = Mth.clamp((cameraEntity.getXRot(partialTick) - 15.0F) / 45.0F, 0.0F, 1.0F);
+            float alpha = Math.clamp((cameraEntity.getXRot(partialTick) - 15.0F) / 45.0F, 0.0F, 1.0F);
             RenderStateExtraData.set(renderState,
                     VEHICLE_ALPHA_KEY,
                     OptionalInt.of(ARGB.as8BitChannel(1.0F - 0.9F * alpha)));

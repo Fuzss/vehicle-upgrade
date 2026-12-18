@@ -1,6 +1,6 @@
 package fuzs.vehicleupgrade.common.client.gui.screens.inventory;
 
-import fuzs.vehicleupgrade.common.init.ModRegistry;
+import fuzs.vehicleupgrade.common.init.ModTags;
 import fuzs.vehicleupgrade.common.world.inventory.MountInventoryMenu;
 import net.minecraft.client.gui.screens.inventory.AbstractMountInventoryScreen;
 import net.minecraft.network.chat.Component;
@@ -42,6 +42,6 @@ public class MountInventoryScreen extends AbstractMountInventoryScreen<MountInve
     @Override
     protected boolean shouldRenderArmorSlot() {
         return this.mount.canUseSlot(EquipmentSlot.BODY)
-                && this.mount.is(ModRegistry.CAN_EQUIP_BODY_ITEM_ENTITY_TYPE_TAG);
+                && this.mount.is(ModTags.EntityTypes.CAN_EQUIP_BODY_ITEM_ENTITY_TYPE_TAG);
     }
 }

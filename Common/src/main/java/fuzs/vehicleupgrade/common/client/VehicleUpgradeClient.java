@@ -1,7 +1,7 @@
 package fuzs.vehicleupgrade.common.client;
 
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.MenuScreensContext;
+import fuzs.puzzleslib.common.api.client.core.v1.context.BuiltInClientContentContext;
 import fuzs.puzzleslib.common.api.client.event.v1.ClientTickEvents;
 import fuzs.puzzleslib.common.api.client.event.v1.gui.ScreenEvents;
 import fuzs.puzzleslib.common.api.client.event.v1.gui.ScreenKeyboardEvents;
@@ -13,7 +13,7 @@ import fuzs.vehicleupgrade.common.client.gui.components.debug.DebugEntryLookingA
 import fuzs.vehicleupgrade.common.client.gui.screens.inventory.MountInventoryScreen;
 import fuzs.vehicleupgrade.common.client.handler.*;
 import fuzs.vehicleupgrade.common.init.ModRegistry;
-import net.minecraft.client.gui.components.debug.DebugScreenEntries;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 
@@ -48,15 +48,12 @@ public class VehicleUpgradeClient implements ClientModConstructor {
     }
 
     @Override
-    public void onClientSetup() {
+    public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
         // Resource location path is important; it is used for sorting (namespace is not used, unfortunately).
         // We want to be sorted after vanilla, which has the id "looking_at_entity".
-        DebugScreenEntries.register(VehicleUpgrade.id("looking_at_entity_attributes"),
+        context.register(ClientRegistries.DEBUG_SCREEN_ENTRY,
+                "looking_at_entity_attributes",
                 new DebugEntryLookingAtAttributes());
-    }
-
-    @Override
-    public void onRegisterMenuScreens(MenuScreensContext context) {
-        context.registerMenuScreen(ModRegistry.EQUIPMENT_USER_MENU_TYPE.value(), MountInventoryScreen::new);
+        context.registerMenuScreen(ModRegistry.EQUIPMENT_USER_MENU_TYPE, MountInventoryScreen::new);
     }
 }

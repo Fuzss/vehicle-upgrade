@@ -4,7 +4,7 @@ import fuzs.puzzleslib.common.api.event.v1.core.EventResult;
 import fuzs.puzzleslib.common.api.event.v1.core.EventResultHolder;
 import fuzs.vehicleupgrade.common.VehicleUpgrade;
 import fuzs.vehicleupgrade.common.config.ServerConfig;
-import fuzs.vehicleupgrade.common.init.ModRegistry;
+import fuzs.vehicleupgrade.common.init.ModTags;
 import fuzs.vehicleupgrade.common.world.entity.ai.goal.HorseEatingGoal;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.server.level.ServerLevel;
@@ -55,7 +55,7 @@ public class HorseUpgradeHandler {
             if (!player.isSecondaryUseActive() && chestedHorse.canShearEquipment(player)) {
                 ItemStack itemInHand = player.getItemInHand(interactionHand);
 
-                if (itemInHand.is(ModRegistry.SHEAR_TOOLS_ITEM_TAG)) {
+                if (itemInHand.is(ModTags.Items.SHEAR_TOOLS_ITEM_TAG)) {
                     shearChestEquipment(player, interactionHand, itemInHand, chestedHorse);
                     return EventResultHolder.interrupt(InteractionResult.SUCCESS);
                 }
